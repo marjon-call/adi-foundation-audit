@@ -1,39 +1,43 @@
-# ZKsync Era: Smart Contracts
+# ADI Stack: Smart Contracts
 
-[![Logo](eraLogo.svg)](https://zksync.io/)
+ADI Stack is a layer 2 ZK rollup built on MatterLabs' ZKsync technology stack (zkOS), deployed on Ethereum mainnet. ADI Chain ID: **36900**.
 
-ZKsync Era is a layer 2 rollup that uses zero-knowledge proofs to scale Ethereum without compromising on security or
-decentralization. Since it's EVM compatible (Solidity/Vyper), 99% of Ethereum projects can redeploy without refactoring
-or re-auditing a single line of code. ZKsync Era also uses an LLVM-based compiler that will eventually let developers
-write smart contracts in C++, Rust and other popular languages.
+This repository contains L1 and L2 smart contracts. Source tag: `zkos-v0.29.11`.
 
-This repository contains both L1 and L2 ZKsync smart contracts. For their description see the
-[system overview](docs/overview.md).
+## Repository Structure
 
-## Disclaimer
+- `l1-contracts/` — L1 bridge, bridgehub, state transition, governance, upgrades (Foundry)
+- `l2-contracts/` — L2 bridge, DA validators, consensus registry
+- `da-contracts/` — Data availability validators (Rollup, Avail, Validium)
+- `system-contracts/` — L2 system contracts (out of scope for this review)
 
-It is used as a submodule of a private repo. Compilation and test scripts should work without additional tooling, but
-others may not.
+## Build
+
+```bash
+git submodule update --init --recursive
+cd l1-contracts && forge build
+```
+
+Or use the makefile:
+```bash
+make -f nexus.makefile
+```
+
+## PoC Tests
+
+```bash
+cd l1-contracts
+export MAINNET_RPC_URL="<your_rpc>"
+forge test --fork-url $MAINNET_RPC_URL --match-contract PoCTest -vvv
+```
+
+## Links
+
+- [ADI Foundation](https://adi.foundation)
+- [Docs](https://docs.adi.foundation/)
+- [Explorer](https://explorer.adifoundation.ai/)
+- [Bug Bounty](https://hackenproof.com/programs/adi-foundation-smart-contracts)
 
 ## License
 
-ZKsync Era contracts are distributed under the terms of the MIT license.
-
-See [LICENSE-MIT](LICENSE-MIT) for details.
-
-## Official Links
-
-- [Website](https://zksync.io/)
-- [GitHub](https://github.com/matter-labs)
-- [ZK Credo](https://github.com/zksync/credo)
-- [Twitter](https://twitter.com/zksync)
-- [Twitter for Devs](https://twitter.com/zkSyncDevs)
-- [Discord](https://join.zksync.dev/)
-- [Mirror](https://zksync.mirror.xyz/)
-
-## Disclaimer
-
-ZKsync Era has been through lots of testing and audits. Although it is live, it is still in alpha state and will go
-through more audits and bug bounties programs. We would love to hear our community's thoughts and suggestions about it!
-It is important to state that forking it now can potentially lead to missing important security updates, critical
-features, and performance improvements.
+Distributed under the terms of the MIT license. See [LICENSE-MIT](LICENSE-MIT).

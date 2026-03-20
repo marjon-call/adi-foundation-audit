@@ -1,0 +1,7 @@
+language: solidity
+build_targets:
+  - l1-contracts
+installation_script: "git submodule update --init --recursive && cd l1-contracts && forge build"
+run_test_command: "cd l1-contracts && forge test --no-match-path *integration*"
+developer_note: "Multi-project monorepo (l1-contracts, l2-contracts, da-contracts). l1-contracts is the primary build target with forge-std and all dependencies. l2-contracts and da-contracts compile as part of l1-contracts via remappings. ZKsync-specific foundry config warnings are expected and harmless."
+blocking_error: ""
